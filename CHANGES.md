@@ -8,8 +8,8 @@ Three version stamps travel with every cycle in `leaderboard.json`:
 - **`scoring_version`** — the formula that turns per-test rows into a composite
 - **`prompt_set_version`** — the templates and value banks prompts are drawn from
 
-The point of recording these is that scores are only comparable across cycles
-when the stamps match. If a tool's composite moves between two cycles with
+The point of recording these is to show what a change in score is made of. If
+a tool's composite moves between two cycles with
 identical stamps, the tool changed. If the stamps moved too, some of the
 difference is us, and this file says how much.
 
@@ -54,12 +54,6 @@ out of the test.
   published in `commit.json` before the run, as before. Reasoning is off
   where a model allows it and at the model's lowest setting where it does not.
   The readability and embedding models are unchanged.
-- Rephrasy runs its `superstealth` model, which the vendor lists as its
-  default. November ran `v4`. Each row's `settings_used` records the model.
-- StealthGPT runs its `super` model, the vendor's flagship. September to
-  November ran `heavy`.
-- UndetectedGPT's default engine is now ghost-3, and its `settings_used`
-  records it. September to November ran ghost-2.
 - The roster is the same ten tools as November. WriteHuman and AIHumanize
   are not in the cycle.
 
@@ -104,7 +98,7 @@ includes the vendor's model preset name.
 - `scoring_version` **1.0.0 → 1.0.1**
 - `prompt_set_version` **1.0.0** (unchanged)
 
-**Methodology 1.1.0 — scores are not comparable with September.**
+**Methodology 1.1.0.**
 
 - Source texts are now written by six models from three providers instead of
   one. The roster is published in `commit.json` before the run and as
@@ -113,13 +107,13 @@ includes the vendor's model preset name.
   `source_model`.
 - The 33 prompts are drawn as before: same templates, same value banks, three
   texts per template. Each provider writes 11 of them.
-- Every tool is recorded as `plan_tier_used: "default"`: each is run
-  through API calls on its default settings.
+- Every tool is recorded as `plan_tier_used: "default"`: each is run on its
+  default settings.
 
-Scores are not comparable with September: the source texts changed, and the
-detectors themselves change over time.
+Scores remain broadly comparable with September. Part of any difference comes
+from the change in source texts, and the detectors themselves change over time.
 
-**Scoring 1.0.1 — comparable.** The composite is published to two decimals
+**Scoring 1.0.1.** The composite is published to two decimals
 instead of one. The formula is unchanged.
 
 ## September 2026

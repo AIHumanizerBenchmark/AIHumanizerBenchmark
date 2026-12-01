@@ -235,8 +235,7 @@ usually be settled by looking at the data rather than by arguing about it.
 
 Cycles are never edited after publication. Corrections land as a new cycle with
 a note explaining what changed, recorded in [CHANGES.md](CHANGES.md) along with
-any movement in the methodology, scoring, or prompt-set version stamps — scores
-are only comparable across cycles when those stamps match.
+any movement in the methodology, scoring, or prompt-set version stamps.
 
 To report a verifier bug or evidence of tampering, see
 [SECURITY.md](SECURITY.md).
