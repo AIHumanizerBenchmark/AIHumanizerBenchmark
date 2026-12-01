@@ -24,6 +24,57 @@ never a quiet edit.
 
 ---
 
+## December 2026
+
+Announced on 1 December 2026, before the cycle's commitment.
+
+- `methodology_version` **1.2.0 → 1.3.0**
+- `scoring_version` **1.0.1 → 1.1.0**
+- `prompt_set_version` **1.0.0 → 1.1.0**
+
+**Scoring 1.1.0.** A test's bypass is the mean of its detector scores instead
+of the median. The rest of the formula is unchanged: weights, meaning rescale,
+consistency and penalties. A detector with no verdict or an error is still left
+out of the test.
+
+- Why: with seven detectors the median is set by the middle four. Two or three
+  detectors could flag a text and its score barely moved. Under the mean every
+  detector counts for one seventh of each test.
+- It applies from December onward. September, October and November keep the
+  scorer they were published with, and `npm run verify` checks each cycle
+  against its own `scoring.js`.
+
+**Methodology 1.3.0.**
+
+- The source texts are written by eleven models instead of six, across each
+  provider's light, mid and top tiers: `claude-haiku-5-5`, `claude-sonnet-5-5`,
+  `claude-opus-5-5`, `claude-fable-5-2`, `gpt-6-luna`, `gpt-6.1-terra`,
+  `gpt-6.2-sol`, `gpt-6.2-astra`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`
+  and `gemini-4-carbon`. Each writes three of the 33 texts. The roster is
+  published in `commit.json` before the run, as before. Reasoning is off
+  where a model allows it and at the model's lowest setting where it does not.
+  The readability and embedding models are unchanged.
+- Rephrasy runs its `superstealth` model, which the vendor lists as its
+  default. November ran `v4`. Each row's `settings_used` records the model.
+- StealthGPT runs its `super` model, the vendor's flagship. September to
+  November ran `heavy`.
+- UndetectedGPT's default engine is now ghost-3, and its `settings_used`
+  records it. September to November ran ghost-2.
+- The roster is the same ten tools as November. WriteHuman and AIHumanize
+  are not in the cycle.
+
+**Prompt set 1.1.0.**
+
+- Every value bank grows to 40 entries, from 10 to 12. The entries used
+  through November stay in the banks.
+- The argumentative essay and the landing page each get a bank of their own
+  (`CLAIM` and `PRODUCT`). They drew from `TOPIC` and `THING` before, whose
+  entries did not complete those two sentences.
+- Prompts ask for at most 300 words. Before, they asked for around 300 and
+  texts ran to about 350. The 250-word and 200-word prompts are unchanged.
+- The eleven templates keep their types and categories, and a cycle is still
+  33 texts.
+
 ## November 2026
 
 - `methodology_version` **1.1.0 → 1.2.0**
