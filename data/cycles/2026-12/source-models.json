@@ -1,0 +1,46 @@
+[
+  {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6-luna"
+  },
+  {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6.1-terra"
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  {
+    "provider": "google",
+    "model": "gemini-3.8-flash"
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-fable-5-2"
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6.2-astra"
+  },
+  {
+    "provider": "google",
+    "model": "gemini-4-carbon"
+  }
+]

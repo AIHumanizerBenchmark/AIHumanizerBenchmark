@@ -81,6 +81,33 @@
         "discussion_board": 68.4,
         "news_article": 60.9
       }
+    },
+    {
+      "cycle": "2026-12",
+      "rank": 4,
+      "composite": 65.29,
+      "bypassRate": 0.4652,
+      "meaningPreservation": 0.7371,
+      "readability": 0.8079,
+      "consistency": 0.924,
+      "perDetector": {
+        "gptzero": 0.3458,
+        "originality": 0.1982,
+        "copyleaks": 0.697,
+        "pangram": 0.1412,
+        "zerogpt": 0,
+        "quillbot": 0.9348,
+        "grammarly": 0.9397
+      },
+      "perCategory": {
+        "academic_essay": 65.3,
+        "application_essay": 66.4,
+        "blog_post": 66.7,
+        "business_email": 59.7,
+        "marketing_copy": 66.1,
+        "discussion_board": 63.1,
+        "news_article": 66.3
+      }
     }
   ]
 }

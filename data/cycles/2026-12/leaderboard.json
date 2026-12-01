@@ -1,0 +1,423 @@
+{
+  "cycle_id": "2026-12",
+  "run_date": "2026-12-01T19:06:55.914Z",
+  "methodology_version": "1.3.0",
+  "scoring_version": "1.1.0",
+  "prompt_set_version": "1.1.0",
+  "readability_model": "claude-haiku-4-5-20251001",
+  "embedding_model": "text-embedding-3-large",
+  "detectors": [
+    "gptzero",
+    "originality",
+    "copyleaks",
+    "pangram",
+    "zerogpt",
+    "quillbot",
+    "grammarly"
+  ],
+  "results": [
+    {
+      "slug": "undetectedgpt",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 72.84,
+      "bypassRate": 0.7472,
+      "meaningPreservation": 0.6462,
+      "readability": 0.7997,
+      "consistency": 0.8981,
+      "penalties": [
+        {
+          "code": "severe_meaning_drift",
+          "occurrences": 1,
+          "delta": 1
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.7182,
+        "originality": 0.6282,
+        "copyleaks": 0.8182,
+        "pangram": 0.8439,
+        "zerogpt": 0.2348,
+        "quillbot": 0.9942,
+        "grammarly": 0.9927
+      },
+      "perCategory": {
+        "academic_essay": 80.3,
+        "application_essay": 74.4,
+        "blog_post": 68,
+        "business_email": 69.1,
+        "marketing_copy": 75.4,
+        "discussion_board": 69.8,
+        "news_article": 77.1
+      },
+      "testsCompleted": 33,
+      "settings_used": "ultra_stealth=off, model=ghost-3",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "smarthumanizer",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 66.01,
+      "bypassRate": 0.4259,
+      "meaningPreservation": 0.7944,
+      "readability": 0.8467,
+      "consistency": 0.9157,
+      "penalties": [],
+      "perDetector": {
+        "gptzero": 0.2188,
+        "originality": 0.1097,
+        "copyleaks": 0.8182,
+        "pangram": 0.1227,
+        "zerogpt": 0.028,
+        "quillbot": 0.9267,
+        "grammarly": 0.757
+      },
+      "perCategory": {
+        "academic_essay": 66,
+        "application_essay": 62.9,
+        "blog_post": 66.5,
+        "business_email": 61,
+        "marketing_copy": 69.6,
+        "discussion_board": 66.8,
+        "news_article": 68.2
+      },
+      "testsCompleted": 33,
+      "settings_used": "tone=balanced",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "rephrasy",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 65.37,
+      "bypassRate": 0.8241,
+      "meaningPreservation": 0.4996,
+      "readability": 0.82,
+      "consistency": 0.9654,
+      "penalties": [
+        {
+          "code": "severe_meaning_drift",
+          "occurrences": 8,
+          "delta": 8
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.8097,
+        "originality": 0.6991,
+        "copyleaks": 0.9697,
+        "pangram": 0.9697,
+        "zerogpt": 0.3342,
+        "quillbot": 0.9906,
+        "grammarly": 0.9955
+      },
+      "perCategory": {
+        "academic_essay": 76.4,
+        "application_essay": 77,
+        "blog_post": 71.4,
+        "business_email": 70.1,
+        "marketing_copy": 71.6,
+        "discussion_board": 72.4,
+        "news_article": 71.8
+      },
+      "testsCompleted": 33,
+      "settings_used": "model=superstealth,words=true",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "superhumanizer",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 65.29,
+      "bypassRate": 0.4652,
+      "meaningPreservation": 0.7371,
+      "readability": 0.8079,
+      "consistency": 0.924,
+      "penalties": [],
+      "perDetector": {
+        "gptzero": 0.3458,
+        "originality": 0.1982,
+        "copyleaks": 0.697,
+        "pangram": 0.1412,
+        "zerogpt": 0,
+        "quillbot": 0.9348,
+        "grammarly": 0.9397
+      },
+      "perCategory": {
+        "academic_essay": 65.3,
+        "application_essay": 66.4,
+        "blog_post": 66.7,
+        "business_email": 59.7,
+        "marketing_copy": 66.1,
+        "discussion_board": 63.1,
+        "news_article": 66.3
+      },
+      "testsCompleted": 33,
+      "settings_used": "mode=transform,tone=default,preserveHeadings=true",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "gptinf",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 62.12,
+      "bypassRate": 0.4216,
+      "meaningPreservation": 0.6936,
+      "readability": 0.8064,
+      "consistency": 0.9312,
+      "penalties": [],
+      "perDetector": {
+        "gptzero": 0.2648,
+        "originality": 0.087,
+        "copyleaks": 0.697,
+        "pangram": 0.0303,
+        "zerogpt": 0.0243,
+        "quillbot": 0.8633,
+        "grammarly": 0.9845
+      },
+      "perCategory": {
+        "academic_essay": 63.5,
+        "application_essay": 64.1,
+        "blog_post": 62.1,
+        "business_email": 57.2,
+        "marketing_copy": 63.2,
+        "discussion_board": 60.4,
+        "news_article": 59.9
+      },
+      "testsCompleted": 33,
+      "settings_used": "style=standard,alg=0",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "stealthgpt",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 61.02,
+      "bypassRate": 0.6524,
+      "meaningPreservation": 0.5815,
+      "readability": 0.8318,
+      "consistency": 0.8701,
+      "penalties": [
+        {
+          "code": "severe_meaning_drift",
+          "occurrences": 4,
+          "delta": 4
+        },
+        {
+          "code": "length_inflation",
+          "occurrences": 3,
+          "delta": 3
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.6136,
+        "originality": 0.4576,
+        "copyleaks": 0.8485,
+        "pangram": 0.7961,
+        "zerogpt": 0.1232,
+        "quillbot": 0.8018,
+        "grammarly": 0.9261
+      },
+      "perCategory": {
+        "academic_essay": 73,
+        "application_essay": 62.5,
+        "blog_post": 72,
+        "business_email": 67.5,
+        "marketing_copy": 64.3,
+        "discussion_board": 66,
+        "news_article": 71
+      },
+      "testsCompleted": 33,
+      "settings_used": "tone=College,mode=Medium,model=super,qualityMode=quality,writingMode=essay",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "cleverhumanizer",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 57.17,
+      "bypassRate": 0.6837,
+      "meaningPreservation": 0.4887,
+      "readability": 0.8185,
+      "consistency": 0.9719,
+      "penalties": [
+        {
+          "code": "severe_meaning_drift",
+          "occurrences": 10,
+          "delta": 10
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.8345,
+        "originality": 0.3006,
+        "copyleaks": 1,
+        "pangram": 0.4979,
+        "zerogpt": 0.1838,
+        "quillbot": 0.9733,
+        "grammarly": 0.9958
+      },
+      "perCategory": {
+        "academic_essay": 68.5,
+        "application_essay": 69.9,
+        "blog_post": 61.7,
+        "business_email": 66.9,
+        "marketing_copy": 69.2,
+        "discussion_board": 65.6,
+        "news_article": 67.7
+      },
+      "testsCompleted": 33,
+      "settings_used": "style=casual,type_generation=humanize",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "hix-bypass",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 53.3,
+      "bypassRate": 0.4004,
+      "meaningPreservation": 0.7467,
+      "readability": 0.8221,
+      "consistency": 0.9436,
+      "penalties": [
+        {
+          "code": "length_inflation",
+          "occurrences": 15,
+          "delta": 10
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.1139,
+        "originality": 0.0627,
+        "copyleaks": 0.8036,
+        "pangram": 0.0242,
+        "zerogpt": 0.0216,
+        "quillbot": 0.8297,
+        "grammarly": 0.9473
+      },
+      "perCategory": {
+        "academic_essay": 63.6,
+        "application_essay": 63.8,
+        "blog_post": 65.1,
+        "business_email": 58.9,
+        "marketing_copy": 65.2,
+        "discussion_board": 61.8,
+        "news_article": 60.3
+      },
+      "testsCompleted": 33,
+      "settings_used": "modelType=latest,source=web-tools",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "rehumanize",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 48.25,
+      "bypassRate": 0.1119,
+      "meaningPreservation": 0.7097,
+      "readability": 0.8461,
+      "consistency": 0.9306,
+      "penalties": [
+        {
+          "code": "severe_meaning_drift",
+          "occurrences": 1,
+          "delta": 1
+        },
+        {
+          "code": "length_inflation",
+          "occurrences": 1,
+          "delta": 1
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.0894,
+        "originality": 0.053,
+        "copyleaks": 0.1818,
+        "pangram": 0.0012,
+        "zerogpt": 0,
+        "quillbot": 0.3948,
+        "grammarly": 0.0633
+      },
+      "perCategory": {
+        "academic_essay": 45.8,
+        "application_essay": 50.8,
+        "blog_post": 49.7,
+        "business_email": 52.3,
+        "marketing_copy": 54.4,
+        "discussion_board": 49.6,
+        "news_article": 49.6
+      },
+      "testsCompleted": 33,
+      "settings_used": "length=standard,tone=normal,purpose=general_writing,model=basic1",
+      "plan_tier_used": "default"
+    },
+    {
+      "slug": "undetectable-ai",
+      "unavailable": false,
+      "attempts": {
+        "total": 33,
+        "errors": 0
+      },
+      "composite": 37.61,
+      "bypassRate": 0.0735,
+      "meaningPreservation": 0.7027,
+      "readability": 0.7842,
+      "consistency": 0.9487,
+      "penalties": [
+        {
+          "code": "length_inflation",
+          "occurrences": 16,
+          "delta": 10
+        }
+      ],
+      "perDetector": {
+        "gptzero": 0.0573,
+        "originality": 0.0503,
+        "copyleaks": 0.0779,
+        "pangram": 0.0027,
+        "zerogpt": 0,
+        "quillbot": 0.2758,
+        "grammarly": 0.0503
+      },
+      "perCategory": {
+        "academic_essay": 41.7,
+        "application_essay": 46.4,
+        "blog_post": 55.2,
+        "business_email": 47.8,
+        "marketing_copy": 51.2,
+        "discussion_board": 39.7,
+        "news_article": 47
+      },
+      "testsCompleted": 33,
+      "settings_used": "readability=University,purpose=Essay,strength=Balanced",
+      "plan_tier_used": "default"
+    }
+  ],
+  "excluded": []
+}

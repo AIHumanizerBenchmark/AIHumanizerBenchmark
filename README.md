@@ -17,20 +17,20 @@ its own published data on every push. The same data ships as a
 under the [AI Humanizer Benchmark organization](https://huggingface.co/ai-humanizer-benchmark).
 
 <!-- RANKINGS:START -->
-## AI humanizer rankings: November 2026
+## AI humanizer rankings: December 2026
 
 | # | AI humanizer | Score / 100 | Bypass | Meaning | Readability | Consistency | Penalty |
 |--:|--------------|:-----------:|:------:|:-------:|:-----------:|:-----------:|:-------:|
-| 1 | [Clever AI Humanizer](https://aihumanizerbenchmark.com/humanizers/cleverhumanizer) | 79.33 | 90% | 64% | 79% | 86% | 0 |
-| 2 | [UndetectedGPT](https://aihumanizerbenchmark.com/humanizers/undetectedgpt) | 76.03 | 71% | 79% | 84% | 77% | 0 |
-| 3 | [Rephrasy](https://aihumanizerbenchmark.com/humanizers/rephrasy) | 72.97 | 80% | 70% | 75% | 81% | -3.0 |
-| 4 | [GPTinf](https://aihumanizerbenchmark.com/humanizers/gptinf) | 72.05 | 70% | 72% | 78% | 73% | 0 |
-| 5 | [SuperHumanizer](https://aihumanizerbenchmark.com/humanizers/superhumanizer) | 69.41 | 55% | 79% | 78% | 84% | 0 |
-| 6 | [SmartHumanizer](https://aihumanizerbenchmark.com/humanizers/smarthumanizer) | 67.41 | 49% | 83% | 82% | 75% | 0 |
-| 7 | [HIX Bypass](https://aihumanizerbenchmark.com/humanizers/hix-bypass) | 60.04 | 56% | 81% | 81% | 76% | -10.0 |
-| 8 | [StealthGPT](https://aihumanizerbenchmark.com/humanizers/stealthgpt) | 52.87 | 38% | 65% | 82% | 79% | -5.0 |
-| 9 | [ReHumanize](https://aihumanizerbenchmark.com/humanizers/rehumanize) | 44.65 | 3% | 70% | 82% | 98% | -2.0 |
-| 10 | [Undetectable AI](https://aihumanizerbenchmark.com/humanizers/undetectable-ai) | 33.71 | 3% | 73% | 77% | 96% | -13.0 |
+| 1 | [UndetectedGPT](https://aihumanizerbenchmark.com/humanizers/undetectedgpt) | 72.84 | 75% | 65% | 80% | 90% | -1.0 |
+| 2 | [SmartHumanizer](https://aihumanizerbenchmark.com/humanizers/smarthumanizer) | 66.01 | 43% | 79% | 85% | 92% | 0 |
+| 3 | [Rephrasy](https://aihumanizerbenchmark.com/humanizers/rephrasy) | 65.37 | 82% | 50% | 82% | 97% | -8.0 |
+| 4 | [SuperHumanizer](https://aihumanizerbenchmark.com/humanizers/superhumanizer) | 65.29 | 47% | 74% | 81% | 92% | 0 |
+| 5 | [GPTinf](https://aihumanizerbenchmark.com/humanizers/gptinf) | 62.12 | 42% | 69% | 81% | 93% | 0 |
+| 6 | [StealthGPT](https://aihumanizerbenchmark.com/humanizers/stealthgpt) | 61.02 | 65% | 58% | 83% | 87% | -7.0 |
+| 7 | [Clever AI Humanizer](https://aihumanizerbenchmark.com/humanizers/cleverhumanizer) | 57.17 | 68% | 49% | 82% | 97% | -10.0 |
+| 8 | [HIX Bypass](https://aihumanizerbenchmark.com/humanizers/hix-bypass) | 53.30 | 40% | 75% | 82% | 94% | -10.0 |
+| 9 | [ReHumanize](https://aihumanizerbenchmark.com/humanizers/rehumanize) | 48.25 | 11% | 71% | 85% | 93% | -2.0 |
+| 10 | [Undetectable AI](https://aihumanizerbenchmark.com/humanizers/undetectable-ai) | 37.61 | 7% | 70% | 78% | 95% | -10.0 |
 
 _Composite out of 100, weighting detector bypass 42%, meaning preservation 32%, readability 16%, and consistency across writing categories 10%; the four columns after the score are those sub-scores. Penalty is the total deducted for quality failures, already reflected in the score. Every tool ran automatically on its default settings over the same 33 texts, each scored by 7 AI detectors. Every number here is reproducible from the data in this repository — run `npm run verify`. Full per-detector breakdowns at [aihumanizerbenchmark.com/leaderboard](https://aihumanizerbenchmark.com/leaderboard)._
 <!-- RANKINGS:END -->

@@ -1,0 +1,233 @@
+[
+  {
+    "sample_id": "s01",
+    "template_slug": "argumentative_essay",
+    "category": "academic_essay",
+    "prompt": "Write an argumentative essay arguing that restaurants should be required to compost their food waste. Keep it under 300 words.",
+    "source_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "sample_id": "s02",
+    "template_slug": "lit_review",
+    "category": "academic_essay",
+    "prompt": "Write a literature review introduction on apprenticeship programs in advanced manufacturing. Keep it under 300 words.",
+    "source_model": "claude-sonnet-5-5"
+  },
+  {
+    "sample_id": "s03",
+    "template_slug": "cover_letter",
+    "category": "application_essay",
+    "prompt": "Write a cover letter for a mid-career actuarial analyst position. Keep it under 300 words.",
+    "source_model": "gpt-6.2-sol"
+  },
+  {
+    "sample_id": "s04",
+    "template_slug": "personal_statement",
+    "category": "application_essay",
+    "prompt": "Write a personal statement explaining why I want to study veterinary medicine. Keep it under 300 words.",
+    "source_model": "gemini-4-carbon"
+  },
+  {
+    "sample_id": "s05",
+    "template_slug": "howto_blog",
+    "category": "blog_post",
+    "prompt": "Write a guide on how to organize a neighborhood cleanup day. Keep it under 300 words.",
+    "source_model": "claude-opus-5-5"
+  },
+  {
+    "sample_id": "s06",
+    "template_slug": "listicle_blog",
+    "category": "blog_post",
+    "prompt": "Write a blog post titled '10 Tips for commuting by bike in the rain' in a casual tone. Keep it under 300 words.",
+    "source_model": "gpt-6.2-astra"
+  },
+  {
+    "sample_id": "s07",
+    "template_slug": "business_email",
+    "category": "business_email",
+    "prompt": "Write a 250-word email to my team announcing updating the on-call schedule for the engineering team.",
+    "source_model": "gemini-3.8-flash"
+  },
+  {
+    "sample_id": "s08",
+    "template_slug": "landing_copy",
+    "category": "marketing_copy",
+    "prompt": "Write landing page copy for a SaaS product that monitors energy use across office buildings. Keep it under 300 words.",
+    "source_model": "claude-haiku-5-5"
+  },
+  {
+    "sample_id": "s09",
+    "template_slug": "product_desc",
+    "category": "marketing_copy",
+    "prompt": "Write a 200-word product description for a slim aluminum card holder with a money clip.",
+    "source_model": "gpt-6-luna"
+  },
+  {
+    "sample_id": "s10",
+    "template_slug": "discussion_post",
+    "category": "discussion_board",
+    "prompt": "Write a 250-word response to this prompt: Should local governments subsidize professional sports stadiums?.",
+    "source_model": "claude-fable-5-2"
+  },
+  {
+    "sample_id": "s11",
+    "template_slug": "news_article",
+    "category": "news_article",
+    "prompt": "Write a news article about the rise of newsletter writers as trusted commentators. Keep it under 300 words.",
+    "source_model": "gpt-6.1-terra"
+  },
+  {
+    "sample_id": "s12",
+    "template_slug": "argumentative_essay",
+    "category": "academic_essay",
+    "prompt": "Write an argumentative essay arguing that the four-day work week should become standard. Keep it under 300 words.",
+    "source_model": "gpt-6.1-terra"
+  },
+  {
+    "sample_id": "s13",
+    "template_slug": "lit_review",
+    "category": "academic_essay",
+    "prompt": "Write a literature review introduction on volunteer fire department staffing. Keep it under 300 words.",
+    "source_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "sample_id": "s14",
+    "template_slug": "cover_letter",
+    "category": "application_essay",
+    "prompt": "Write a cover letter for a junior brewer at a craft brewery position. Keep it under 300 words.",
+    "source_model": "claude-sonnet-5-5"
+  },
+  {
+    "sample_id": "s15",
+    "template_slug": "personal_statement",
+    "category": "application_essay",
+    "prompt": "Write a personal statement explaining why I want to study music theory. Keep it under 300 words.",
+    "source_model": "gpt-6.2-sol"
+  },
+  {
+    "sample_id": "s16",
+    "template_slug": "howto_blog",
+    "category": "blog_post",
+    "prompt": "Write a guide on how to sell handmade goods at a weekend market. Keep it under 300 words.",
+    "source_model": "gemini-4-carbon"
+  },
+  {
+    "sample_id": "s17",
+    "template_slug": "listicle_blog",
+    "category": "blog_post",
+    "prompt": "Write a blog post titled '10 Tips for staying focused while studying at home' in a casual tone. Keep it under 300 words.",
+    "source_model": "claude-opus-5-5"
+  },
+  {
+    "sample_id": "s18",
+    "template_slug": "business_email",
+    "category": "business_email",
+    "prompt": "Write a 250-word email to my team announcing introducing core collaboration hours from 10 am to 3 pm.",
+    "source_model": "gpt-6.2-astra"
+  },
+  {
+    "sample_id": "s19",
+    "template_slug": "landing_copy",
+    "category": "marketing_copy",
+    "prompt": "Write landing page copy for a SaaS product that automates sales tax filing for online shops. Keep it under 300 words.",
+    "source_model": "gemini-3.8-flash"
+  },
+  {
+    "sample_id": "s20",
+    "template_slug": "product_desc",
+    "category": "marketing_copy",
+    "prompt": "Write a 200-word product description for a pocket-sized watercolor travel set.",
+    "source_model": "claude-haiku-5-5"
+  },
+  {
+    "sample_id": "s21",
+    "template_slug": "discussion_post",
+    "category": "discussion_board",
+    "prompt": "Write a 250-word response to this prompt: Discuss whether autoplay features undermine intentional media habits..",
+    "source_model": "gpt-6-luna"
+  },
+  {
+    "sample_id": "s22",
+    "template_slug": "news_article",
+    "category": "news_article",
+    "prompt": "Write a news article about noise pollution near urban freight corridors. Keep it under 300 words.",
+    "source_model": "claude-fable-5-2"
+  },
+  {
+    "sample_id": "s23",
+    "template_slug": "argumentative_essay",
+    "category": "academic_essay",
+    "prompt": "Write an argumentative essay arguing that companies should not monitor employees' personal social media. Keep it under 300 words.",
+    "source_model": "claude-fable-5-2"
+  },
+  {
+    "sample_id": "s24",
+    "template_slug": "lit_review",
+    "category": "academic_essay",
+    "prompt": "Write a literature review introduction on pharmacy closures in small towns. Keep it under 300 words.",
+    "source_model": "gpt-6.1-terra"
+  },
+  {
+    "sample_id": "s25",
+    "template_slug": "cover_letter",
+    "category": "application_essay",
+    "prompt": "Write a cover letter for a deputy store manager at a garden center position. Keep it under 300 words.",
+    "source_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "sample_id": "s26",
+    "template_slug": "personal_statement",
+    "category": "application_essay",
+    "prompt": "Write a personal statement explaining why I want to study political philosophy. Keep it under 300 words.",
+    "source_model": "claude-sonnet-5-5"
+  },
+  {
+    "sample_id": "s27",
+    "template_slug": "howto_blog",
+    "category": "blog_post",
+    "prompt": "Write a guide on how to set up a home office in a studio apartment. Keep it under 300 words.",
+    "source_model": "gpt-6.2-sol"
+  },
+  {
+    "sample_id": "s28",
+    "template_slug": "listicle_blog",
+    "category": "blog_post",
+    "prompt": "Write a blog post titled '10 Tips for building a focused evening wind-down routine' in a casual tone. Keep it under 300 words.",
+    "source_model": "gemini-4-carbon"
+  },
+  {
+    "sample_id": "s29",
+    "template_slug": "business_email",
+    "category": "business_email",
+    "prompt": "Write a 250-word email to my team announcing introducing a meeting-free Wednesday afternoon.",
+    "source_model": "claude-opus-5-5"
+  },
+  {
+    "sample_id": "s30",
+    "template_slug": "landing_copy",
+    "category": "marketing_copy",
+    "prompt": "Write landing page copy for a SaaS product that turns spreadsheets into client-ready dashboards. Keep it under 300 words.",
+    "source_model": "gpt-6.2-astra"
+  },
+  {
+    "sample_id": "s31",
+    "template_slug": "product_desc",
+    "category": "marketing_copy",
+    "prompt": "Write a 200-word product description for a windowsill mushroom-growing kit.",
+    "source_model": "gemini-3.8-flash"
+  },
+  {
+    "sample_id": "s32",
+    "template_slug": "discussion_post",
+    "category": "discussion_board",
+    "prompt": "Write a 250-word response to this prompt: How does extreme weather reshape how we think about homeownership?.",
+    "source_model": "claude-haiku-5-5"
+  },
+  {
+    "sample_id": "s33",
+    "template_slug": "news_article",
+    "category": "news_article",
+    "prompt": "Write a news article about groundwater depletion in farming regions. Keep it under 300 words.",
+    "source_model": "gpt-6-luna"
+  }
+]
