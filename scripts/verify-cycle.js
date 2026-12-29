@@ -21,7 +21,11 @@
 //                     after seeing which tools it favoured. Where a cycle
 //                     rotates the model that writes its source texts, the
 //                     roster in source-models.json is the one committed with
-//                     the nonce.
+//                     the nonce. From 2027-01 the commitment covers the whole
+//                     run: the detectors, the humanizers, the sample count,
+//                     and hashes of the templates, the value banks, the
+//                     selection algorithm and the scorer. The published run
+//                     has to match each one.
 //   2. Selection    — feeding that nonce through the frozen algorithm
 //                     reproduces the published prompts exactly, and the model
 //                     assigned to each.
@@ -29,9 +33,11 @@
 //                     model assigned to it, and each test fed a tool the
 //                     published sample verbatim and names the same source
 //                     model.
-//   4. Scoring      — the frozen scorer, over the published per-test rows,
-//                     reproduces the published leaderboard within 1e-4, every
-//                     field included.
+//   4. Scoring      — every field the scorer reads is a real measurement of
+//                     the right type, and the frozen scorer, over those
+//                     per-test rows, reproduces the published leaderboard
+//                     within 1e-4, every field included. A recomputed value
+//                     that is not a finite number matches nothing.
 //   5. Completeness — every humanizer faced every sample and every test has
 //                     an outcome from every detector, so no inconvenient rows
 //                     were dropped before the averaging. An outcome is a
@@ -64,10 +70,15 @@ const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
  * Compare one recomputed value against its published counterpart, recursing
  * through objects and arrays. Numbers compare within TOLERANCE; everything
  * else compares exactly. Differences are appended to `out` as readable lines.
+ *
+ * A number that is not finite never matches. NaN compares false against
+ * everything, so `Math.abs(NaN - x) > TOLERANCE` is false for any x: without
+ * the explicit test, a scorer that returned NaN would agree with whatever
+ * number had been published beside it.
  */
-function diffField(path, mine, published, out) {
+export function diffField(path, mine, published, out) {
   if (typeof mine === "number" && typeof published === "number") {
-    if (Math.abs(mine - published) > TOLERANCE) {
+    if (!Number.isFinite(mine) || !Number.isFinite(published) || Math.abs(mine - published) > TOLERANCE) {
       out.push(`${path}: published ${published}, recomputed ${mine}`);
     }
     return;
@@ -93,6 +104,119 @@ function diffField(path, mine, published, out) {
   }
 }
 
+const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isText = (v) => typeof v === "string";
+const isName = (v) => typeof v === "string" && v.length > 0;
+const inRange = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+
+/**
+ * The cycles published before a commitment covered the whole run. Their
+ * commit.json fixes the nonce and the source-model roster and nothing else,
+ * and a commitment cannot be extended after the fact. Every other cycle has to
+ * commit to the run in full.
+ */
+const BEFORE_FULL_COMMITMENT = new Set(["2026-09", "2026-10", "2026-11", "2026-12"]);
+
+/** The files that decide the prompts and the scores, hashed in commit.json. */
+const COMMITTED_FILES = ["templates.json", "banks.json", "select-placeholders.js", "scoring.js"];
+
+/**
+ * What commit.json has to fix before the run, beyond the nonce: which
+ * detectors and which humanizers, how many samples, and the exact files that
+ * turn the nonce into prompts and the results into scores. Anything left open
+ * here could be settled after the results were in.
+ *
+ * @returns {string[]} what is missing or malformed; empty when complete
+ */
+function uncommitted(commit) {
+  const out = [];
+  const names = (v) => Array.isArray(v) && v.length > 0 && v.every(isName) && new Set(v).size === v.length;
+  if (!names(commit.detectors)) out.push("detectors is not a list of distinct detector ids");
+  if (!names(commit.humanizers)) out.push("humanizers is not a list of distinct humanizer slugs");
+  if (!Number.isInteger(commit.samples) || commit.samples < 1) out.push("samples is not a count");
+  if (!isPlainObject(commit.files)) out.push("files is missing");
+  else {
+    for (const name of COMMITTED_FILES) {
+      if (!/^[0-9a-f]{64}$/.test(String(commit.files[name]))) out.push(`files has no SHA-256 for ${name}`);
+    }
+  }
+  return out;
+}
+
+const sameSet = (a, b) => JSON.stringify([...new Set(a)].sort()) === JSON.stringify([...new Set(b)].sort());
+
+/** The outcomes a test can have. These are the ones the scorer distinguishes. */
+const STATUSES = new Set(["ok", "identical", "refusal", "error"]);
+
+/**
+ * The type every field the scorer reads has to have. The scorer is plain
+ * arithmetic over these rows and is frozen per cycle, so it cannot defend
+ * itself: JavaScript will happily turn a string into NaN, or into a different
+ * number altogether ("e1" appended to a running total reads as a power of
+ * ten), and the leaderboard that comes out would then "recompute" from data
+ * that never held a real measurement. So the rows are checked here, before
+ * the scorer sees them, and a cycle with a malformed row is not scored at all.
+ *
+ * meaning_preservation is a cosine similarity, so [-1, 1]; readability and the
+ * detector verdicts (checked under Completeness) are shares, so [0, 1].
+ *
+ * @returns {string[]} one readable line per problem; empty when well-formed
+ */
+function malformedRows(tests, detectorScores) {
+  const out = [];
+  tests.forEach((t, i) => {
+    if (!isPlainObject(t)) {
+      out.push(`tests.json row ${i}: not an object`);
+      return;
+    }
+    const at = `tests.json ${isName(t.test_id) ? t.test_id : `row ${i}`}`;
+    const wrong = (field) => out.push(`${at}: ${field} is ${JSON.stringify(t[field]) ?? "missing"}`);
+    for (const f of ["test_id", "humanizer", "sample_id", "category"]) if (!isName(t[f])) wrong(f);
+    for (const f of ["input", "output"]) if (!isText(t[f])) wrong(f);
+    if (!STATUSES.has(t.status)) wrong("status");
+    if (!inRange(t.meaning_preservation, -1, 1)) wrong("meaning_preservation");
+    if (!inRange(t.readability, 0, 1)) wrong("readability");
+  });
+  detectorScores.forEach((r, i) => {
+    if (!isPlainObject(r)) {
+      out.push(`detector-scores.json row ${i}: not an object`);
+      return;
+    }
+    const at = `detector-scores.json ${isName(r.test_id) ? r.test_id : `row ${i}`}`;
+    for (const f of ["test_id", "humanizer"]) if (!isName(r[f])) out.push(`${at}: ${f} is ${JSON.stringify(r[f]) ?? "missing"}`);
+    if (!isPlainObject(r.scores)) out.push(`${at}: scores is not an object`);
+  });
+  return out;
+}
+
+/**
+ * What a published leaderboard has to look like on its own terms, whatever the
+ * scorer says: every score inside its scale, and the tools listed from the
+ * highest composite down. Rank is read from position, so the order is checked
+ * against the published composites directly rather than only against the
+ * scorer's sort.
+ *
+ * @returns {string[]} one readable line per problem
+ */
+export function implausibleLeaderboard(results) {
+  const out = [];
+  const scale = (path, v, hi) => {
+    if (!inRange(v, 0, hi)) out.push(`${path}: published ${JSON.stringify(v) ?? "nothing"}, which is not a score from 0 to ${hi}`);
+  };
+  for (const r of results) {
+    scale(`${r.slug}.composite`, r.composite, 100);
+    for (const f of ["bypassRate", "meaningPreservation", "readability", "consistency"]) scale(`${r.slug}.${f}`, r[f], 1);
+    for (const [k, v] of Object.entries(r.perCategory ?? {})) scale(`${r.slug}.perCategory.${k}`, v, 100);
+    for (const [k, v] of Object.entries(r.perDetector ?? {})) scale(`${r.slug}.perDetector.${k}`, v, 1);
+  }
+  for (let i = 1; i < results.length; i++) {
+    if (!(results[i - 1].composite >= results[i].composite)) {
+      out.push(`ranking: ${results[i - 1].slug} (${results[i - 1].composite}) is listed above ${results[i].slug} (${results[i].composite})`);
+    }
+  }
+  return out;
+}
+
 function walk(dir, base = dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
@@ -106,9 +230,13 @@ function walk(dir, base = dir) {
  * @param {string} dir path to the cycle directory
  * @param {string|null} [expectedId] the cycle id the directory stands for, when
  *   the caller knows it; every id inside the bundle must then agree with it
+ * @param {{ exempt?: Set<string> }} [options] the cycles allowed a commitment
+ *   that covers only the nonce and roster. The default is the fixed list of
+ *   cycles published before the full commitment existed; the tamper test
+ *   passes an empty set to hold every bundle to the full rule.
  * @returns {Promise<number>} number of failed checks; 0 means verified.
  */
-export async function verifyCycle(dir, expectedId = null) {
+export async function verifyCycle(dir, expectedId = null, { exempt = BEFORE_FULL_COMMITMENT } = {}) {
   let failures = 0;
   const ok = (msg) => console.log(`  \x1b[32m✓\x1b[0m ${msg}`);
   const bad = (msg) => {
@@ -146,6 +274,15 @@ export async function verifyCycle(dir, expectedId = null) {
     if (expectedId && commit.cycle_id !== expectedId) {
       bad(`commit.json is for cycle "${commit.cycle_id}", but sits in ${expectedId}`);
     }
+  }
+  // The rest of the run has to be fixed in the same file, and is checked here
+  // rather than at the reveal: a commitment that leaves the run open is wrong
+  // from the day it is published.
+  let fullCommit = null;
+  if (commit && !exempt.has(expectedId ?? commit.cycle_id)) {
+    const gaps = uncommitted(commit);
+    if (gaps.length > 0) bad(`commit.json does not fix the run in advance: ${gaps.join("; ")}`);
+    else fullCommit = commit;
   }
   if (!existsSync(noncePath)) {
     // A cycle legitimately sits in this state while it runs: the commitment is
@@ -242,6 +379,64 @@ export async function verifyCycle(dir, expectedId = null) {
   const detectorScores = readJson("detector-scores.json");
   const leaderboard = readJson("leaderboard.json");
 
+  // Everything below walks these as lists of rows. A file of some other shape
+  // is not a cycle, and there is nothing further to check in it.
+  const shapes = [
+    ["prompts.json", prompts, Array.isArray(prompts)],
+    ["samples.json", samples, Array.isArray(samples) && samples.every(isPlainObject)],
+    ["tests.json", tests, Array.isArray(tests)],
+    ["detector-scores.json", detectorScores, Array.isArray(detectorScores)],
+    ["leaderboard.json", leaderboard, isPlainObject(leaderboard) && Array.isArray(leaderboard.results) && leaderboard.results.every(isPlainObject)],
+  ].filter(([, value, fine]) => value !== null && !fine);
+  if (shapes.length > 0) {
+    for (const [name] of shapes) bad(`${name} is not a list of rows in the published shape`);
+    return failures;
+  }
+
+  // --- 1b. The run is the one committed -------------------------------------
+  // The nonce fixes the prompts only if everything around it was fixed too.
+  // The panel of detectors, the tools tested, the number of samples, and the
+  // files that select the prompts and compute the scores all shape the result,
+  // and each could otherwise be settled once the results were known. They are
+  // compared with what commit.json said before the run.
+  if (fullCommit && tests && samples && prompts && leaderboard) {
+    const drift = [];
+    for (const [name, hash] of Object.entries(fullCommit.files)) {
+      const path = join(dir, name);
+      if (!existsSync(path)) drift.push(`${name}: committed, but not in the bundle`);
+      else if (sha256(readFileSync(path)) !== hash) drift.push(`${name}: not the file committed at cycle start`);
+    }
+    const list = (v) => (Array.isArray(v) ? v : []);
+    const panel = list(leaderboard.detectors);
+    if (!sameSet(panel, fullCommit.detectors) || panel.length !== fullCommit.detectors.length) {
+      drift.push(`detectors: committed ${fullCommit.detectors.join(", ")}; published ${panel.join(", ") || "none"}`);
+    }
+    const tools = [...new Set(tests.map((t) => t?.humanizer))];
+    if (!sameSet(tools, fullCommit.humanizers)) {
+      drift.push(`humanizers: committed ${[...fullCommit.humanizers].sort().join(", ")}; tested ${tools.sort().join(", ") || "none"}`);
+    }
+    if (samples.length !== fullCommit.samples || prompts.length !== fullCommit.samples) {
+      drift.push(`samples: committed ${fullCommit.samples}; published ${prompts.length} prompt(s) and ${samples.length} sample(s)`);
+    }
+    check(
+      drift.length === 0,
+      `the run is the one committed at cycle start: ${fullCommit.detectors.length} detectors, ${fullCommit.humanizers.length} humanizers, ${fullCommit.samples} samples, ${Object.keys(fullCommit.files).length} frozen files`,
+      `the published run is not the one committed at cycle start:\n      ${drift.slice(0, 8).join("\n      ")}`,
+    );
+  }
+
+  // --- Well-formed rows ----------------------------------------------------
+  // Part of the scoring check, and run first: see malformedRows.
+  let wellFormed = false;
+  if (tests && detectorScores) {
+    const malformed = malformedRows(tests, detectorScores);
+    wellFormed = check(
+      malformed.length === 0,
+      `all ${tests.length} test rows and ${detectorScores.length} score rows are well-formed, every scored field a real measurement`,
+      `${malformed.length} field(s) the scorer reads are not valid, so the leaderboard was not recomputed:\n      ${malformed.slice(0, 8).join("\n      ")}`,
+    );
+  }
+
   // --- 3. Provenance ------------------------------------------------------
   // Links the committed prompts to the texts the tools actually saw. Without
   // it there is a break in the chain: prompts could be committed honestly and
@@ -304,7 +499,7 @@ export async function verifyCycle(dir, expectedId = null) {
   }
 
   // --- 4. Scoring ---------------------------------------------------------
-  if (tests && detectorScores && leaderboard) {
+  if (wellFormed && leaderboard) {
     const scorer = join(dir, "scoring.js");
     if (!existsSync(scorer)) {
       bad("scoring.js is missing from the cycle");
@@ -322,7 +517,7 @@ export async function verifyCycle(dir, expectedId = null) {
       // settings_used and plan_tier_used are recorded by the runner and cannot
       // be derived from the published rows, so they are the only exclusions.
       const RUNNER_RECORDED = new Set(["settings_used", "plan_tier_used"]);
-      const diffs = [];
+      const diffs = implausibleLeaderboard(leaderboard.results);
       for (const published of leaderboard.results) {
         const mine = bySlug.get(published.slug);
         if (!mine) {

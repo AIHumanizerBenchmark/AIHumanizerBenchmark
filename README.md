@@ -74,6 +74,7 @@ November 2026  ·  data/cycles/2026-11
   ✓ source-model roster matches the one committed at cycle start (6 models)
   ✓ all 33 prompts and their model assignments re-derive from the nonce
   ✓ every sample traces to a committed prompt, and every test to a published sample
+  ✓ all 330 test rows and 330 score rows are well-formed, every scored field a real measurement
   ✓ leaderboard recomputes for all 10 tools, every field and the ranking order (tolerance 0.0001)
   ✓ 0 tool(s) excluded for unavailability, none double-counted
   ✓ every humanizer faced every sample (10 × 33 = 330 tests)
@@ -98,6 +99,12 @@ Schema  ·  across cycles
 Verify a single cycle with `npm run verify -- "September 2026"` (or
 `-- 2026-09`). Any failed check exits non-zero.
 
+A verifier has to do two things: pass a valid cycle and reject an invalid one.
+`npm run test:tamper` covers the second. It copies the latest cycle to a
+temporary directory, makes each copy invalid in a different way, with the
+derived files and manifest rebuilt to match, and requires every copy to be
+rejected by the check meant to catch it. It runs in CI beside `npm run verify`.
+
 ## What gets checked
 
 Seven checks per cycle, tracing one chain — **nonce → prompts → samples → tests →
@@ -107,10 +114,10 @@ and the schema they share.
 
 | Check | Question it answers |
 | --- | --- |
-| **Commitment** | Were the prompts fixed before the run? `sha256(nonce.txt)` must equal the `nonce_sha256` we published at cycle start, before any tool was called. Where a cycle rotates the model that writes its source texts, the roster in `source-models.json` must be the one published with that commitment. |
+| **Commitment** | Were the prompts fixed before the run? `sha256(nonce.txt)` must equal the `nonce_sha256` we published at cycle start, before any tool was called. Where a cycle rotates the model that writes its source texts, the roster in `source-models.json` must be the one published with that commitment. From January 2027 the commitment covers the whole run: the detectors, the humanizers, the number of samples, and hashes of the templates, the value banks, the selection algorithm and the scorer. The published run must match each one. |
 | **Selection** | Do those prompts follow from that nonce? Re-running the frozen selection algorithm must reproduce `prompts.json` exactly: each prompt, its category and template, and the model assigned to write it. |
 | **Provenance** | Were those prompts the ones actually used? There must be exactly one sample per committed prompt, written from that prompt by the model assigned to it, and every test must have fed a tool the published sample verbatim under the sample's own category. |
-| **Scoring** | Do the published numbers follow from the published data? Re-running the frozen scorer over `tests.json` and `detector-scores.json` must reproduce every field of `leaderboard.json` within 1e-4 — breakdowns and penalties included, not just the headline scores — along with the ranking order and the list of excluded tools. |
+| **Scoring** | Do the published numbers follow from the published data? Every field the scorer reads must first be a real measurement of the right type: meaning and readability as numbers on their scales, a known status, text where text belongs. Re-running the frozen scorer over `tests.json` and `detector-scores.json` must then reproduce every field of `leaderboard.json` within 1e-4 — breakdowns and penalties included, not just the headline scores — along with the ranking order and the list of excluded tools. A recomputed value that is not a finite number matches nothing, and the published scores must sit on their own scales in descending order. |
 | **Completeness** | Is anything missing? Every humanizer must have faced every sample, every test id must be unique, and every test must carry an outcome from every detector: a score, `null` where the detector has no verdict for that text, or `"error"` where no verdict could be obtained. Errors are counted in the output, and a test with no humanizer output may only carry errors. |
 | **Derived files** | Do the files people download say the same thing? `results.jsonl` and the per-tool files under `data/` must match `tests.json` and `detector-scores.json` row for row. |
 | **Integrity** | Has anything changed since publication? Every file must match its SHA-256 in `manifest.json`, and the manifest's single root hash must recompute from those entries. A published cycle without a manifest fails. |

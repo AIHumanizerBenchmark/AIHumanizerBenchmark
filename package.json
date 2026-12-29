@@ -15,6 +15,7 @@
   },
   "scripts": {
     "verify": "node scripts/verify.js",
+    "test:tamper": "node scripts/tamper-test.js",
     "build-history": "node scripts/build-history.js",
     "build-readme": "node scripts/build-readme.js"
   }

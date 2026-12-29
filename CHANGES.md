@@ -1,6 +1,7 @@
 # Cycle changelog
 
 One entry per published cycle, recording which version stamps moved and why.
+Fixes to the verifier are recorded here as well.
 
 Three version stamps travel with every cycle in `leaderboard.json`:
 
@@ -23,6 +24,32 @@ be wrong, the correction is a new entry here and a note on the affected cycle â€
 never a quiet edit.
 
 ---
+
+## Verifier fix, 29 December 2026
+
+`scripts/verify-cycle.js` did not check that the meaning and readability scores
+in `tests.json` were numbers before scoring them. A cycle holding a value that
+was not a number could pass verification with a leaderboard that did not follow
+from its data.
+
+- Every field the scorer reads is now checked before the leaderboard is
+  recomputed: meaning and readability must be numbers on their scales, the
+  status a known one, and the texts and ids text.
+- A recomputed value that is not a finite number no longer matches a published
+  one.
+- The published scores must sit on their own scales, listed from the highest
+  composite down.
+- From the January 2027 cycle, `commit.json` fixes the whole run before it
+  starts: the detectors, the humanizers, the number of samples, and hashes of
+  the templates, the value banks, the selection algorithm and the scorer. The
+  verifier requires the published run to match each one.
+- `npm run test:tamper` makes invalid copies of the latest cycle and requires
+  the verifier to reject each one. It runs in CI beside `npm run verify`.
+
+No published cycle was affected by this bug. All four were verified again with
+the stricter checks: each one passes, and no published score changed.
+
+Reported by kta1kri.
 
 ## December 2026
 
