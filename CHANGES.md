@@ -25,6 +25,20 @@ never a quiet edit.
 
 ---
 
+## February 2027 (upcoming)
+
+Announced on 1 January 2027, before the cycle's commitment.
+
+- `methodology_version` **1.3.0 → 1.4.0**
+- `scoring_version` **1.1.0 → 1.2.0**
+- `prompt_set_version` **1.1.0** (unchanged)
+
+**Scoring 1.2.0.** Meaning preservation will be measured by checking each rewrite against a checklist of what its source text says, in place of embedding similarity. Claude Sonnet 5.5 writes the checklist and marks each rewrite against it; the score is computed from those marks by a formula in `scoring.js`. The formula and the item weights are on the [methodology page](https://aihumanizerbenchmark.com/methodology).
+
+- The marks the score is computed from are published for every test, so every score recomputes from the data without a model.
+- The meaning-drift penalty is renamed source drift (`source_drift`). Its rule is unchanged: embedding similarity between source and rewrite under 0.85, −1.0 per test, up to −10.0.
+- It applies from February onward. Cycles through January 2027 keep the scorer they were published with, and `npm run verify` checks each cycle against its own `scoring.js`.
+
 ## January 2027
 
 - `methodology_version` **1.3.0** (unchanged)
