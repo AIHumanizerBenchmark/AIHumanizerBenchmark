@@ -25,6 +25,35 @@ never a quiet edit.
 
 ---
 
+## January 2027
+
+- `methodology_version` **1.3.0** (unchanged)
+- `scoring_version` **1.1.0** (unchanged)
+- `prompt_set_version` **1.1.0** (unchanged)
+
+**Roster.** Four humanizers joined, and the roster is fourteen tools:
+
+- Grammarly AI Humanizer (`grammarly-humanizer`)
+- QuillBot AI Humanizer (`quillbot-humanizer`)
+- HumanizeAI (`humanizeai`, humanizeai.pro)
+- Humanize.ai (`humanize-ai`, humanize.ai, a different site from the one above)
+
+Each is run as its free web tool, signed out, on the settings the page opens
+with. The Grammarly and QuillBot humanizers carry `-humanizer` in their ids
+because `grammarly` and `quillbot` are already the ids of those companies'
+detectors on the panel. HumanizeAI shows a signed-out visitor the first 200
+words of a rewrite, so a longer text is sent to it in pieces of whole
+paragraphs, cut between sentences where a paragraph is too long, and the
+rewrites are joined in order. WriteHuman and AIHumanize are not in the cycle.
+
+**Commitment.** This is the first cycle whose `commit.json` fixes the whole
+run before it starts: the detectors, the humanizers, the number of samples,
+and hashes of the templates, the value banks, the selection algorithm and the
+scorer. The verifier checks the published run against each one.
+
+The source models, the detector panel, the readability and embedding models
+and the prompt set are the same as December.
+
 ## Verifier fix, 29 December 2026
 
 `scripts/verify-cycle.js` did not check that the meaning and readability scores

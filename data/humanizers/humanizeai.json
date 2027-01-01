@@ -1,0 +1,32 @@
+{
+  "slug": "humanizeai",
+  "points": [
+    {
+      "cycle": "2027-01",
+      "rank": 7,
+      "composite": 66.04,
+      "bypassRate": 0.443,
+      "meaningPreservation": 0.7753,
+      "readability": 0.8203,
+      "consistency": 0.9498,
+      "perDetector": {
+        "gptzero": 0.0603,
+        "originality": 0.137,
+        "copyleaks": 0.9091,
+        "pangram": 0.0909,
+        "zerogpt": 0,
+        "quillbot": 0.9788,
+        "grammarly": 0.9248
+      },
+      "perCategory": {
+        "academic_essay": 63.9,
+        "application_essay": 64.9,
+        "blog_post": 70.5,
+        "business_email": 63.6,
+        "marketing_copy": 67.9,
+        "discussion_board": 60.7,
+        "news_article": 67.8
+      }
+    }
+  ]
+}

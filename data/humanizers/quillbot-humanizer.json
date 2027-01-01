@@ -1,0 +1,32 @@
+{
+  "slug": "quillbot-humanizer",
+  "points": [
+    {
+      "cycle": "2027-01",
+      "rank": 10,
+      "composite": 62.84,
+      "bypassRate": 0.2913,
+      "meaningPreservation": 0.8821,
+      "readability": 0.8124,
+      "consistency": 0.938,
+      "perDetector": {
+        "gptzero": 0.0527,
+        "originality": 0.0655,
+        "copyleaks": 0.4848,
+        "pangram": 0,
+        "zerogpt": 0,
+        "quillbot": 0.8542,
+        "grammarly": 0.5815
+      },
+      "perCategory": {
+        "academic_essay": 67.2,
+        "application_essay": 56.5,
+        "blog_post": 62.8,
+        "business_email": 61.7,
+        "marketing_copy": 64.1,
+        "discussion_board": 62.8,
+        "news_article": 65.2
+      }
+    }
+  ]
+}

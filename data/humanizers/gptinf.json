@@ -108,6 +108,33 @@
         "discussion_board": 60.4,
         "news_article": 59.9
       }
+    },
+    {
+      "cycle": "2027-01",
+      "rank": 6,
+      "composite": 66.04,
+      "bypassRate": 0.4582,
+      "meaningPreservation": 0.7616,
+      "readability": 0.8133,
+      "consistency": 0.9409,
+      "perDetector": {
+        "gptzero": 0.0703,
+        "originality": 0.1291,
+        "copyleaks": 0.8788,
+        "pangram": 0.1885,
+        "zerogpt": 0.0211,
+        "quillbot": 0.9836,
+        "grammarly": 0.9361
+      },
+      "perCategory": {
+        "academic_essay": 65.5,
+        "application_essay": 65.4,
+        "blog_post": 70.9,
+        "business_email": 63.9,
+        "marketing_copy": 66.5,
+        "discussion_board": 59.8,
+        "news_article": 66
+      }
     }
   ]
 }

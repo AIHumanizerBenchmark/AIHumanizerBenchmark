@@ -1,0 +1,32 @@
+{
+  "slug": "grammarly-humanizer",
+  "points": [
+    {
+      "cycle": "2027-01",
+      "rank": 5,
+      "composite": 66.25,
+      "bypassRate": 0.3923,
+      "meaningPreservation": 0.8427,
+      "readability": 0.8282,
+      "consistency": 0.9562,
+      "perDetector": {
+        "gptzero": 0.0603,
+        "originality": 0.0821,
+        "copyleaks": 0.7879,
+        "pangram": 0,
+        "zerogpt": 0,
+        "quillbot": 0.9891,
+        "grammarly": 0.8264
+      },
+      "perCategory": {
+        "academic_essay": 66.8,
+        "application_essay": 66.2,
+        "blog_post": 66.2,
+        "business_email": 65.6,
+        "marketing_copy": 67.9,
+        "discussion_board": 62.7,
+        "news_article": 66.3
+      }
+    }
+  ]
+}
