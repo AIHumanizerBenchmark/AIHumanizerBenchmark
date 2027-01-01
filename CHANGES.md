@@ -38,13 +38,10 @@ never a quiet edit.
 - HumanizeAI (`humanizeai`, humanizeai.pro)
 - Humanize.ai (`humanize-ai`, humanize.ai, a different site from the one above)
 
-Each is run as its free web tool, signed out, on the settings the page opens
-with. The Grammarly and QuillBot humanizers carry `-humanizer` in their ids
-because `grammarly` and `quillbot` are already the ids of those companies'
-detectors on the panel. HumanizeAI shows a signed-out visitor the first 200
-words of a rewrite, so a longer text is sent to it in pieces of whole
-paragraphs, cut between sentences where a paragraph is too long, and the
-rewrites are joined in order. WriteHuman and AIHumanize are not in the cycle.
+Each runs on its default settings. The Grammarly and QuillBot humanizers
+carry `-humanizer` in their ids because `grammarly` and `quillbot` are already
+the ids of those companies' detectors on the panel. WriteHuman and AIHumanize
+are not in the cycle.
 
 **Commitment.** This is the first cycle whose `commit.json` fixes the whole
 run before it starts: the detectors, the humanizers, the number of samples,
