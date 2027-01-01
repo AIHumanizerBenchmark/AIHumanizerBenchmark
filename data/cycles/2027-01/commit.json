@@ -1,0 +1,86 @@
+{
+  "cycle_id": "2027-01",
+  "nonce_sha256": "5b3f33a6e2de06a9dd90c3850115c3ef9adc57de3c4ff638f58108e103394209",
+  "nonce_bytes": 32,
+  "algorithm": "sha256(nonce_hex_string)",
+  "committed_at": "2027-01-01",
+  "source_models": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6-luna"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.2-sol"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.2-astra"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-4-carbon"
+    }
+  ],
+  "detectors": [
+    "gptzero",
+    "originality",
+    "copyleaks",
+    "pangram",
+    "zerogpt",
+    "quillbot",
+    "grammarly"
+  ],
+  "humanizers": [
+    "rehumanize",
+    "gptinf",
+    "superhumanizer",
+    "hix-bypass",
+    "cleverhumanizer",
+    "grammarly-humanizer",
+    "quillbot-humanizer",
+    "humanizeai",
+    "humanize-ai",
+    "undetectable-ai",
+    "stealthgpt",
+    "rephrasy",
+    "undetectedgpt",
+    "smarthumanizer"
+  ],
+  "samples": 33,
+  "files": {
+    "templates.json": "33d8a02ef683de12cd99f27dec2f83e6347b17fbe27bdb5016b82de88b2cdb32",
+    "banks.json": "aebaaf82dae3fee3d73d96feb0f6476966a20a40419aee4fbf576569d5dd53e2",
+    "select-placeholders.js": "961def19bb379109b652d9e3abc4ec4d196708050423bbc83233d369a501ae42",
+    "scoring.js": "66921028c5fb46c3401a377963405c6e348be7c196d2c6a1799721a84a7bbf19"
+  },
+  "note": "The nonce is revealed as nonce.txt when the cycle closes. Verify with: sha256(contents of nonce.txt, trimmed) === nonce_sha256. source_models is the ordered roster of models that write the source texts; the nonce assigns prompts to it, and it is republished unchanged as source-models.json. detectors, humanizers and samples are the panel, the tools and the number of texts in the run; files holds the SHA-256 of each file that selects the prompts and computes the scores, as published in the bundle."
+}
